@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PayCore — Payment System Design</title>
+  <link rel="preconnect" href="[fonts.googleapis.com](https://fonts.googleapis.com)" />
+  <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap)" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ===== LOADER ===== -->
+  <div id="loader">
+    <div class="gears">
+      <svg id="gearBig" class="gear spin" viewBox="-60 -60 120 120"></svg>
+      <svg id="gearSmall" class="gear spin-rev" viewBox="-40 -40 80 80"></svg>
+      <svg id="gearTiny" class="gear spin" viewBox="-30 -30 60 60"></svg>
+    </div>
+    <h2 class="loader-title">INITIALIZING PAYCORE</h2>
+    <div class="bar"><div id="barFill"></div></div>
+    <div class="loader-meta">
+      <span id="loaderStatus">Booting secure vault…</span>
+      <span id="loaderPct">0%</span>
+    </div>
+  </div>
+
+  <canvas id="stars"></canvas>
+
+  <!-- ===== HEADER ===== -->
+  <header class="nav">
+    <div class="logo">PAY<span>CORE</span></div>
+    <nav>
+      <a href="#overview">Overview</a>
+      <a href="#steps">Design Steps</a>
+      <a href="#stack">Stack</a>
+    </nav>
+    <div class="controls">
+      <label class="accent-picker" title="Accent color">
+        <input type="color" id="accentInput" value="#00ff9c" />
+        <span class="swatch"></span>
+      </label>
+      <div class="presets">
+        <button class="preset" data-c="#00ff9c" style="--c:#00ff9c" aria-label="Green"></button>
+        <button class="preset" data-c="#00d4ff" style="--c:#00d4ff" aria-label="Cyan"></button>
+        <button class="preset" data-c="#ff2e63" style="--c:#ff2e63" aria-label="Red"></button>
+        <button class="preset" data-c="#ffb800" style="--c:#ffb800" aria-label="Amber"></button>
+      </div>
+      <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+        <span class="knob">
+          <svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><g stroke-width="2"><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></g></svg>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="overview">
+      <p class="tag mono">// SYSTEM DESIGN CASE STUDY</p>
+      <h1>DISTRIBUTED <span class="accent">PAYMENT</span> SYSTEM</h1>
+      <p class="lead">A PCI DSS-compliant payment platform that handles payments, refunds, multiple payment methods and multiple currencies, built for high throughput with exactly-once charging.</p>
+      <div class="stats">
+        <div class="stat"><b data-count="45">0</b><span>M tx / day</span></div>
+        <div class="stat"><b data-count="5200">0</b><span>peak TPS</span></div>
+        <div class="stat"><b data-count="99.99" data-dec="2">0</b><span>% availability SLO</span></div>
+        <div class="stat"><b data-count="280">0</b><span>ms p99 latency</span></div>
+        <div class="stat"><b data-count="32">0</b><span>currencies</span></div>
+      </div>
+      <a href="#steps" class="btn">EXPLORE THE DESIGN →</a>
+    </section>
+
+    <!-- ===== STEPS ===== -->
+    <section id="steps">
+      <h2 class="section-title">10-STEP <span class="accent">DESIGN</span> PROCESS</h2>
+      <p class="sub mono">Click any module to open its technical brief.</p>
+      <div class="grid" id="stepGrid"></div>
+    </section>
+
+    <!-- ===== STACK ===== -->
+    <section id="stack">
+      <h2 class="section-title">TECH <span class="accent">STACK</span></h2>
+      <div class="chips">
+        <span>Java 21 / Spring Boot</span><span>Go</span><span>PostgreSQL</span><span>Cassandra</span>
+        <span>Redis</span><span>Apache Kafka</span><span>Kubernetes</span><span>Envoy API Gateway</span>
+        <span>HashiCorp Vault</span><span>AWS KMS</span><span>Prometheus</span><span>Grafana</span>
+        <span>OpenTelemetry</span><span>Stripe</span><span>PayPal</span><span>Adyen</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mono">PAYCORE · System Design Portfolio · Illustrative figures for demonstration purposes</footer>
+
+  <!-- ===== MODAL ===== -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="window">
+      <div class="win-bar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span id="winPath" class="mono">paycore://step-01</span>
+        <button id="closeModal" aria-label="Close">✕</button>
+      </div>
+      <div class="win-body" id="modalBody"></div>
+      <div class="win-foot">
+        <button id="prevStep" class="btn ghost">← PREV</button>
+        <span id="stepCounter" class="mono">01 / 10</span>
+        <button id="nextStep" class="btn ghost">NEXT →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
